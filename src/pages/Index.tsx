@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { calculateBubbleBurst, BubbleComparison } from "@/utils/bubbleCalculator";
 import { TruthReveal } from "@/components/TruthReveal";
+import { VotingResults } from "@/components/VotingResults";
 import { ECGMonitor } from "@/components/ECGMonitor";
 import { BubbleButton } from "@/components/BubbleButton";
 import { toast } from "sonner";
@@ -8,7 +9,9 @@ import crystalBall from "@/assets/crystal-ball.jpg";
 
 const Index = () => {
   const [showResult, setShowResult] = useState(false);
+  const [showVotingResults, setShowVotingResults] = useState(false);
   const [result, setResult] = useState<BubbleComparison | null>(null);
+  const [userChoice, setUserChoice] = useState<"believe" | "bullshit" | null>(null);
 
   const revealTruth = () => {
     const calculation = calculateBubbleBurst();
@@ -26,7 +29,7 @@ const Index = () => {
     });
     localStorage.setItem("reactions", JSON.stringify(reactions));
 
-    // Show feedback
+    // Show feedback toast
     toast(
       belief === "believe"
         ? "Your belief has been recorded."
@@ -36,7 +39,28 @@ const Index = () => {
       }
     );
 
+    // Set user choice and transition to voting results
+    setUserChoice(belief);
     setShowResult(false);
+    
+    // Small delay for smooth transition
+    setTimeout(() => {
+      setShowVotingResults(true);
+    }, 300);
+  };
+
+  const handleVotingResultsClose = () => {
+    setShowVotingResults(false);
+    setUserChoice(null);
+    setResult(null);
+  };
+
+  // Calculate target date for voting results
+  const getTargetDate = () => {
+    if (!result) return new Date();
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + result.daysUntilBurst);
+    return targetDate;
   };
 
   return (
@@ -71,7 +95,7 @@ const Index = () => {
                   textShadow: "0 0 40px hsl(var(--mystical-glow) / 0.6), 0 4px 8px rgba(0,0,0,0.8)",
                 }}
               >
-                The AI Bubble
+                The End of the AI Bubble
               </h1>
             </div>
             
@@ -115,6 +139,15 @@ const Index = () => {
           result={result}
           onClose={() => setShowResult(false)}
           onReact={handleReaction}
+        />
+      )}
+
+      {/* Voting Results Overlay */}
+      {showVotingResults && userChoice && (
+        <VotingResults
+          targetDate={getTargetDate()}
+          userChoice={userChoice}
+          onClose={handleVotingResultsClose}
         />
       )}
     </div>
