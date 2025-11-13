@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { calculateBubbleBurst, BubbleComparison } from "@/utils/bubbleCalculator";
 import { TruthReveal } from "@/components/TruthReveal";
+import { ECGMonitor } from "@/components/ECGMonitor";
+import { BubbleButton } from "@/components/BubbleButton";
 import { toast } from "sonner";
 import crystalBall from "@/assets/crystal-ball.jpg";
 
@@ -60,38 +61,51 @@ const Index = () => {
 
       {/* Content */}
       <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4">
-        <div className="text-center space-y-12 max-w-2xl">
+        <div className="text-center space-y-12 max-w-4xl">
+          {/* Title with glass morphism */}
           <div className="space-y-6">
-            <h1
-              className="text-5xl md:text-7xl font-bold tracking-tight"
-              style={{
-                textShadow: "0 0 40px hsl(var(--mystical-glow) / 0.4)",
-              }}
-            >
-              The AI Bubble
-            </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground tracking-wide">
-              How many days until it bursts?
-            </p>
+            <div className="inline-block backdrop-blur-md bg-background/30 border border-mystical-glow/20 rounded-2xl px-8 py-6 shadow-2xl">
+              <h1
+                className="text-6xl md:text-8xl font-black tracking-tight text-foreground"
+                style={{
+                  textShadow: "0 0 40px hsl(var(--mystical-glow) / 0.6), 0 4px 8px rgba(0,0,0,0.8)",
+                }}
+              >
+                The AI Bubble
+              </h1>
+            </div>
+            
+            <div className="inline-block backdrop-blur-md bg-background/25 border border-mystical-glow/15 rounded-xl px-6 py-4 shadow-xl">
+              <p className="text-2xl md:text-3xl font-bold text-foreground tracking-wide"
+                style={{
+                  textShadow: "0 0 20px hsl(var(--mystical-glow) / 0.4), 0 2px 4px rgba(0,0,0,0.8)",
+                }}
+              >
+                How many days until it bursts?
+              </p>
+            </div>
           </div>
 
-          <Button
-            onClick={revealTruth}
-            size="lg"
-            className="text-lg px-12 py-6 font-semibold tracking-wider bg-primary hover:bg-primary/90 text-primary-foreground"
-            style={{
-              boxShadow: "0 0 40px hsl(var(--primary) / 0.5)",
-              transition: "all 0.3s ease",
-            }}
-          >
-            Show Me the Truth
-          </Button>
+          {/* ECG Monitor + Bubble Button */}
+          <div className="relative py-8">
+            <ECGMonitor />
+            <BubbleButton onClick={revealTruth}>
+              Show Me the Truth
+            </BubbleButton>
+          </div>
 
-          <p className="text-sm text-muted-foreground/70 max-w-md mx-auto">
-            Based on comparison with historical market bubbles
-            <br />
-            Using mock economic indicators
-          </p>
+          {/* Disclaimer with glass morphism */}
+          <div className="inline-block backdrop-blur-md bg-background/20 border border-mystical-glow/10 rounded-lg px-6 py-3 shadow-lg">
+            <p className="text-sm font-medium text-foreground/90 max-w-md mx-auto leading-relaxed"
+              style={{
+                textShadow: "0 1px 3px rgba(0,0,0,0.8)",
+              }}
+            >
+              Based on comparison with historical market bubbles
+              <br />
+              Using mock economic indicators
+            </p>
+          </div>
         </div>
       </div>
 

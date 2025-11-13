@@ -76,10 +76,43 @@ export default {
             height: "0",
           },
         },
+        "ecg-scroll": {
+          "0%": {
+            transform: "translateX(0)",
+          },
+          "100%": {
+            transform: "translateX(-50%)",
+          },
+        },
+        "bubble-float": {
+          "0%, 100%": {
+            transform: "translateY(0) scale(1)",
+          },
+          "50%": {
+            transform: "translateY(-10px) scale(1.02)",
+          },
+        },
+        "bubble-burst": {
+          "0%": {
+            transform: "scale(1)",
+            opacity: "1",
+          },
+          "50%": {
+            transform: "scale(1.3)",
+            opacity: "0.8",
+          },
+          "100%": {
+            transform: "scale(2)",
+            opacity: "0",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "ecg-scroll": "ecg-scroll 3s linear infinite",
+        "bubble-float": "bubble-float 3s ease-in-out infinite",
+        "bubble-burst": "bubble-burst 0.6s ease-out forwards",
       },
     },
   },
