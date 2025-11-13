@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { BubbleComparison } from "@/utils/bubbleCalculator";
 import { Button } from "@/components/ui/button";
+import { CountdownTimer } from "@/components/CountdownTimer";
 import { X } from "lucide-react";
 
 interface TruthRevealProps {
@@ -11,6 +12,10 @@ interface TruthRevealProps {
 
 export const TruthReveal = ({ result, onClose, onReact }: TruthRevealProps) => {
   const [visible, setVisible] = useState(false);
+  
+  // Calculate target date from days until burst
+  const targetDate = new Date();
+  targetDate.setDate(targetDate.getDate() + result.daysUntilBurst);
 
   useEffect(() => {
     setTimeout(() => setVisible(true), 100);
@@ -30,23 +35,16 @@ export const TruthReveal = ({ result, onClose, onReact }: TruthRevealProps) => {
       </button>
 
       <div
-        className={`max-w-3xl mx-4 text-center transform transition-all duration-1000 ${
+        className={`max-w-5xl mx-4 text-center transform transition-all duration-1000 ${
           visible ? "scale-100 opacity-100" : "scale-95 opacity-0"
         }`}
       >
         <div className="mb-8">
-          <div className="inline-block">
-            <div
-              className="text-9xl font-bold mb-4 bg-gradient-to-r from-mystical-glow to-mystical-ethereal bg-clip-text text-transparent"
-              style={{
-                textShadow: "0 0 40px hsl(var(--mystical-glow) / 0.5)",
-              }}
-            >
-              {result.daysUntilBurst}
-            </div>
-            <div className="text-2xl text-muted-foreground tracking-widest uppercase">
-              Days Until Collapse
-            </div>
+          <div className="mb-6">
+            <CountdownTimer targetDate={targetDate} />
+          </div>
+          <div className="text-2xl md:text-3xl text-muted-foreground tracking-widest uppercase font-bold">
+            Until Collapse
           </div>
         </div>
 
@@ -60,14 +58,14 @@ export const TruthReveal = ({ result, onClose, onReact }: TruthRevealProps) => {
           </p>
 
           {result.riskFactors.length > 0 && (
-            <div className="bg-card/50 border border-border rounded-lg p-6 backdrop-blur-sm">
+            <div className="bg-card/50 border border-border rounded-lg p-6 backdrop-blur-sm max-h-[400px] overflow-y-auto">
               <h3 className="text-sm uppercase tracking-wider text-muted-foreground mb-4">
                 Warning Signs
               </h3>
-              <ul className="space-y-2">
+              <ul className="space-y-3 text-left">
                 {result.riskFactors.map((factor, idx) => (
-                  <li key={idx} className="text-foreground/80">
-                    • {factor}
+                  <li key={idx} className="text-foreground/90 text-base leading-relaxed pl-4 border-l-2 border-mystical-glow/50">
+                    {factor}
                   </li>
                 ))}
               </ul>
